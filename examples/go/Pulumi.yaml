@@ -1,0 +1,3 @@
+name: observe-monitors-go
+runtime: go
+description: Observe monitors declared with Pulumi (Go).

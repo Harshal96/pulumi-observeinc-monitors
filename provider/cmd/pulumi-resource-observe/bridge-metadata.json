@@ -1,0 +1,1995 @@
+{
+    "auto-aliasing": {
+        "resources": {
+            "observe_app": {
+                "current": "observe:index/app:App"
+            },
+            "observe_app_datasource": {
+                "current": "observe:index/appDatasource:AppDatasource"
+            },
+            "observe_board": {
+                "current": "observe:index/board:Board"
+            },
+            "observe_bookmark": {
+                "current": "observe:index/bookmark:Bookmark"
+            },
+            "observe_bookmark_group": {
+                "current": "observe:index/bookmarkGroup:BookmarkGroup"
+            },
+            "observe_channel": {
+                "current": "observe:index/channel:Channel",
+                "fields": {
+                    "monitors": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_channel_action": {
+                "current": "observe:index/channelAction:ChannelAction",
+                "fields": {
+                    "channels": {
+                        "maxItemsOne": false
+                    },
+                    "email": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "to": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "webhook": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "observe_correlation_tag": {
+                "current": "observe:index/correlationTag:CorrelationTag"
+            },
+            "observe_dashboard": {
+                "current": "observe:index/dashboard:Dashboard"
+            },
+            "observe_dashboard_link": {
+                "current": "observe:index/dashboardLink:DashboardLink"
+            },
+            "observe_dataset": {
+                "current": "observe:index/dataset:Dataset",
+                "fields": {
+                    "stage": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_dataset_outbound_share": {
+                "current": "observe:index/datasetOutboundShare:DatasetOutboundShare"
+            },
+            "observe_dataset_query_filter": {
+                "current": "observe:index/datasetQueryFilter:DatasetQueryFilter",
+                "fields": {
+                    "errors": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_datastream": {
+                "current": "observe:index/datastream:Datastream"
+            },
+            "observe_datastream_token": {
+                "current": "observe:index/datastreamToken:DatastreamToken"
+            },
+            "observe_default_dashboard": {
+                "current": "observe:index/defaultDashboard:DefaultDashboard"
+            },
+            "observe_drop_filter": {
+                "current": "observe:index/dropFilter:DropFilter"
+            },
+            "observe_filedrop": {
+                "current": "observe:index/filedrop:Filedrop",
+                "fields": {
+                    "config": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "provider": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "aws": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "endpoint": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "s3": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "observe_folder": {
+                "current": "observe:index/folder:Folder"
+            },
+            "observe_grant": {
+                "current": "observe:index/grant:Grant",
+                "fields": {
+                    "qualifier": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "observe_http_post": {
+                "current": "observe:index/httpPost:HttpPost"
+            },
+            "observe_inbound_share_table": {
+                "current": "observe:index/inboundShareTable:InboundShareTable",
+                "fields": {
+                    "field_mapping": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_ingest_token": {
+                "current": "observe:index/ingestToken:IngestToken"
+            },
+            "observe_layered_setting_record": {
+                "current": "observe:index/layeredSettingRecord:LayeredSettingRecord"
+            },
+            "observe_link": {
+                "current": "observe:index/link:Link",
+                "fields": {
+                    "fields": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_log_derived_metric_dataset": {
+                "current": "observe:index/logDerivedMetricDataset:LogDerivedMetricDataset",
+                "fields": {
+                    "aggregation": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "field_path": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "metric_tag": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_monitor": {
+                "current": "observe:index/monitor:Monitor",
+                "fields": {
+                    "notification_spec": {
+                        "maxItemsOne": true
+                    },
+                    "rule": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "change": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "count": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "facet": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "facet_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "group_by_group": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "columns": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "log": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "promote": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "primary_key": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "threshold": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "stage": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_monitor_action": {
+                "current": "observe:index/monitorAction:MonitorAction",
+                "fields": {
+                    "email": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "target_addresses": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "webhook": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "observe_monitor_action_attachment": {
+                "current": "observe:index/monitorActionAttachment:MonitorActionAttachment"
+            },
+            "observe_monitor_v2": {
+                "current": "observe:index/monitorV2:MonitorV2",
+                "fields": {
+                    "actions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "action": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "email": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "addresses": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "users": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "webhook": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "headers": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "conditions": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_terms": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "comparison": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "levels": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "groupings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "column_path": {
+                                    "maxItemsOne": true
+                                },
+                                "correlation_tag": {
+                                    "maxItemsOne": true
+                                },
+                                "link_column": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "no_data_rules": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "anomaly": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "threshold": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "compare_values": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value_bool": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_duration": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_float64": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_int64": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_string": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_timestamp": {
+                                                            "maxItemsOne": true
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "rule_template": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "anomaly": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "basic_algorithm": {
+                                                "maxItemsOne": true
+                                            },
+                                            "seasonal_algorithm": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "anomaly": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "count": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "compare_values": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value_bool": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_duration": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_float64": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_int64": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_string": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_timestamp": {
+                                                            "maxItemsOne": true
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "promote": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_columns": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "threshold": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": true
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "compare_values": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value_bool": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_duration": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_float64": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_int64": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_string": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "value_timestamp": {
+                                                            "maxItemsOne": true
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "scheduling": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "interval": {
+                                    "maxItemsOne": true
+                                },
+                                "scheduled": {
+                                    "maxItemsOne": true
+                                },
+                                "transform": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "service_bindings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "environment": {
+                                    "maxItemsOne": true
+                                },
+                                "service_name": {
+                                    "maxItemsOne": true
+                                },
+                                "service_namespace": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "stage": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_monitor_v2_action": {
+                "current": "observe:index/monitorV2Action:MonitorV2Action",
+                "fields": {
+                    "email": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "addresses": {
+                                    "maxItemsOne": false
+                                },
+                                "users": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "webhook": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "headers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "observe_poller": {
+                "current": "observe:index/poller:Poller",
+                "fields": {
+                    "aws_snapshot": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "include_actions": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "chunk": {
+                        "maxItemsOne": true
+                    },
+                    "cloudwatch_metrics": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "query": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "dimension": {
+                                                "maxItemsOne": false
+                                            },
+                                            "metric_names": {
+                                                "maxItemsOne": false
+                                            },
+                                            "resource_filter": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "tag_filter": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "values": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "gcp_monitoring": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "exclude_metric_type_prefixes": {
+                                    "maxItemsOne": false
+                                },
+                                "include_metric_type_prefixes": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "http": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "request": {
+                                    "maxItemsOne": false
+                                },
+                                "rule": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "decoder": {
+                                                "maxItemsOne": true
+                                            },
+                                            "match": {
+                                                "maxItemsOne": true
+                                            }
+                                        }
+                                    }
+                                },
+                                "template": {
+                                    "maxItemsOne": true
+                                },
+                                "timestamp": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "mongodbatlas": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "exclude_groups": {
+                                    "maxItemsOne": false
+                                },
+                                "include_groups": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "pubsub": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "observe_preferred_path": {
+                "current": "observe:index/preferredPath:PreferredPath",
+                "fields": {
+                    "step": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_rbac_default_group": {
+                "current": "observe:index/rbacDefaultGroup:RbacDefaultGroup"
+            },
+            "observe_rbac_group": {
+                "current": "observe:index/rbacGroup:RbacGroup"
+            },
+            "observe_rbac_group_member": {
+                "current": "observe:index/rbacGroupMember:RbacGroupMember",
+                "fields": {
+                    "member": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "observe_rbac_statement": {
+                "current": "observe:index/rbacStatement:RbacStatement",
+                "fields": {
+                    "object": {
+                        "maxItemsOne": true
+                    },
+                    "subject": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "observe_reference_table": {
+                "current": "observe:index/referenceTable:ReferenceTable",
+                "fields": {
+                    "primary_key": {
+                        "maxItemsOne": false
+                    },
+                    "schema": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_report": {
+                "current": "observe:index/report:Report",
+                "fields": {
+                    "created_by": {
+                        "maxItemsOne": false
+                    },
+                    "dashboard": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "parameters": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "email_bcc_recipients": {
+                        "maxItemsOne": false
+                    },
+                    "email_recipients": {
+                        "maxItemsOne": false
+                    },
+                    "schedule": {
+                        "maxItemsOne": true
+                    },
+                    "updated_by": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_resource_grants": {
+                "current": "observe:index/resourceGrants:ResourceGrants",
+                "fields": {
+                    "grant": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_service_account": {
+                "current": "observe:index/serviceAccount:ServiceAccount"
+            },
+            "observe_skill": {
+                "current": "observe:index/skill:Skill"
+            },
+            "observe_snowflake_outbound_share": {
+                "current": "observe:index/snowflakeOutboundShare:SnowflakeOutboundShare",
+                "fields": {
+                    "account": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_source_dataset": {
+                "current": "observe:index/sourceDataset:SourceDataset",
+                "fields": {
+                    "field": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_worksheet": {
+                "current": "observe:index/worksheet:Worksheet"
+            },
+            "observe_workspace_default_grants": {
+                "current": "observe:index/workspaceDefaultGrants:WorkspaceDefaultGrants",
+                "fields": {
+                    "group": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "object_types": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "datasources": {
+            "observe_app": {
+                "current": "observe:index/getApp:getApp"
+            },
+            "observe_app_version": {
+                "current": "observe:index/getAppVersion:getAppVersion"
+            },
+            "observe_board": {
+                "current": "observe:index/getBoard:getBoard"
+            },
+            "observe_cloud_info": {
+                "current": "observe:index/getCloudInfo:getCloudInfo"
+            },
+            "observe_dashboard": {
+                "current": "observe:index/getDashboard:getDashboard"
+            },
+            "observe_dataset": {
+                "current": "observe:index/getDataset:getDataset",
+                "fields": {
+                    "correlation_tag": {
+                        "maxItemsOne": false
+                    },
+                    "stage": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_datastream": {
+                "current": "observe:index/getDatastream:getDatastream"
+            },
+            "observe_default_dashboard": {
+                "current": "observe:index/getDefaultDashboard:getDefaultDashboard"
+            },
+            "observe_folder": {
+                "current": "observe:index/getFolder:getFolder"
+            },
+            "observe_inbound_share": {
+                "current": "observe:index/getInboundShare:getInboundShare",
+                "fields": {
+                    "snowflake_config": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "observe_ingest_info": {
+                "current": "observe:index/getIngestInfo:getIngestInfo"
+            },
+            "observe_link": {
+                "current": "observe:index/getLink:getLink",
+                "fields": {
+                    "fields": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_monitor": {
+                "current": "observe:index/getMonitor:getMonitor",
+                "fields": {
+                    "notification_spec": {
+                        "maxItemsOne": false
+                    },
+                    "rule": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "change": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "count": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "facet": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "facet_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "group_by_group": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "columns": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "log": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "promote": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "primary_key": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "threshold": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "stage": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_monitor_action": {
+                "current": "observe:index/getMonitorAction:getMonitorAction",
+                "fields": {
+                    "email": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "target_addresses": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "webhook": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_monitor_v2": {
+                "current": "observe:index/getMonitorV2:getMonitorV2",
+                "fields": {
+                    "actions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "action": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "email": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "addresses": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "users": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "webhook": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "headers": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "conditions": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_terms": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "comparison": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "levels": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "groupings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "column_path": {
+                                    "maxItemsOne": false
+                                },
+                                "correlation_tag": {
+                                    "maxItemsOne": false
+                                },
+                                "link_column": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "no_data_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "anomaly": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "threshold": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "compare_values": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value_bool": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_duration": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_float64": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_int64": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_string": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_timestamp": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "rule_template": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "anomaly": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "basic_algorithm": {
+                                                "maxItemsOne": false
+                                            },
+                                            "seasonal_algorithm": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "anomaly": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "count": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "compare_values": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value_bool": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_duration": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_float64": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_int64": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_string": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_timestamp": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "promote": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_columns": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "threshold": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "compare_groups": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "column": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "column_path": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "correlation_tag": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "link_column": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "compare_values": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "value_bool": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_duration": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_float64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_int64": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_string": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "value_timestamp": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "compare_values": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value_bool": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_duration": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_float64": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_int64": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_string": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "value_timestamp": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "scheduling": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "interval": {
+                                    "maxItemsOne": false
+                                },
+                                "scheduled": {
+                                    "maxItemsOne": false
+                                },
+                                "transform": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "service_bindings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "environment": {
+                                    "maxItemsOne": false
+                                },
+                                "service_name": {
+                                    "maxItemsOne": false
+                                },
+                                "service_namespace": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "stage": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_monitor_v2_action": {
+                "current": "observe:index/getMonitorV2Action:getMonitorV2Action",
+                "fields": {
+                    "email": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "addresses": {
+                                    "maxItemsOne": false
+                                },
+                                "users": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "webhook": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "headers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "observe_oid": {
+                "current": "observe:index/getOid:getOid"
+            },
+            "observe_query": {
+                "current": "observe:index/getQuery:getQuery",
+                "fields": {
+                    "assert": {
+                        "maxItemsOne": true
+                    },
+                    "poll": {
+                        "maxItemsOne": true
+                    },
+                    "stage": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_rbac_group": {
+                "current": "observe:index/getRbacGroup:getRbacGroup"
+            },
+            "observe_reference_table": {
+                "current": "observe:index/getReferenceTable:getReferenceTable",
+                "fields": {
+                    "schema": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_report": {
+                "current": "observe:index/getReport:getReport",
+                "fields": {
+                    "created_by": {
+                        "maxItemsOne": false
+                    },
+                    "dashboard": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "parameters": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "email_bcc_recipients": {
+                        "maxItemsOne": false
+                    },
+                    "email_recipients": {
+                        "maxItemsOne": false
+                    },
+                    "schedule": {
+                        "maxItemsOne": false
+                    },
+                    "updated_by": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "observe_service_account": {
+                "current": "observe:index/getServiceAccount:getServiceAccount"
+            },
+            "observe_skill": {
+                "current": "observe:index/getSkill:getSkill"
+            },
+            "observe_terraform": {
+                "current": "observe:index/getTerraform:getTerraform"
+            },
+            "observe_user": {
+                "current": "observe:index/getUser:getUser"
+            },
+            "observe_worksheet": {
+                "current": "observe:index/getWorksheet:getWorksheet"
+            },
+            "observe_workspace": {
+                "current": "observe:index/getWorkspace:getWorkspace"
+            }
+        }
+    },
+    "auto-settings": {}
+}

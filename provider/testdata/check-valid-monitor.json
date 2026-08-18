@@ -1,0 +1,94 @@
+[
+  {
+    "method": "/pulumirpc.ResourceProvider/Check",
+    "request": {
+      "urn": "urn:pulumi:test::observe::observe:index/monitorV2:MonitorV2::credit-burn",
+      "news": {
+        "dataStabilizationDelay": "0s",
+        "description": "Credit usage monitor",
+        "groupings": [
+          {
+            "linkColumn": {
+              "name": "Dashboard"
+            }
+          }
+        ],
+        "inputs": {
+          "usage": "o:::dataset:41042069"
+        },
+        "lookbackTime": "10m0s",
+        "name": "credit-burn",
+        "ruleKind": "threshold",
+        "rules": [
+          {
+            "level": "error",
+            "threshold": {
+              "aggregation": "all_of",
+              "compareValues": [
+                {
+                  "compareFn": "greater",
+                  "valueFloat64": 100
+                }
+              ],
+              "valueColumnName": "A_credits_sum"
+            }
+          }
+        ],
+        "stages": [
+          {
+            "pipeline": "align 1m, frame(back: 1h), A_credits_sum:sum(m(\"credits_adhoc_query\"))\naggregate A_credits_sum:sum(A_credits_sum), group_by(^Dashboard...)"
+          }
+        ]
+      }
+    },
+    "response": {
+      "inputs": {
+        "__defaults": [
+          "maxAlertsPerHour"
+        ],
+        "dataStabilizationDelay": "0s",
+        "description": "Credit usage monitor",
+        "groupings": [
+          {
+            "__defaults": [],
+            "linkColumn": {
+              "__defaults": [],
+              "name": "Dashboard"
+            }
+          }
+        ],
+        "inputs": {
+          "usage": "o:::dataset:41042069"
+        },
+        "lookbackTime": "10m0s",
+        "maxAlertsPerHour": -1,
+        "name": "credit-burn",
+        "ruleKind": "threshold",
+        "rules": [
+          {
+            "__defaults": [],
+            "level": "error",
+            "threshold": {
+              "__defaults": [],
+              "aggregation": "all_of",
+              "compareValues": [
+                {
+                  "__defaults": [],
+                  "compareFn": "greater",
+                  "valueFloat64": 100
+                }
+              ],
+              "valueColumnName": "A_credits_sum"
+            }
+          }
+        ],
+        "stages": [
+          {
+            "__defaults": [],
+            "pipeline": "align 1m, frame(back: 1h), A_credits_sum:sum(m(\"credits_adhoc_query\"))\naggregate A_credits_sum:sum(A_credits_sum), group_by(^Dashboard...)"
+          }
+        ]
+      }
+    }
+  }
+]

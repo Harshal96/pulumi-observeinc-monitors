@@ -1,0 +1,30 @@
+/bin/
+/sdk/nodejs/
+/sdk/python/
+/sdk/go/
+/sdk/dotnet/
+/sdk/java/
+
+# Language build output
+node_modules/
+*.tsbuildinfo
+__pycache__/
+*.egg-info/
+dist/
+obj/
+bin/
+target/
+
+.DS_Store
+.idea/
+.vscode/
+coverage.out
+
+# Example scratch state
+examples/*/node_modules/
+examples/*/bin/
+examples/*/venv/
+examples/*/Pulumi.*.yaml
+examples/go/go.sum
+examples/*/package-lock.json
+examples/go/observe-monitors-go

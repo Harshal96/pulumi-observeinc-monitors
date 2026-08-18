@@ -1,0 +1,12 @@
+{
+    "name": "observe-monitors-typescript",
+    "private": true,
+    "devDependencies": {
+        "@types/node": "^18.19.130",
+        "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "@pulumi/observe": "file:../../sdk/nodejs/bin",
+        "@pulumi/pulumi": "^3.258.0"
+    }
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "method": "/pulumirpc.ResourceProvider/Diff",
+    "request": {
+      "id": "1414010",
+      "urn": "urn:pulumi:test::observe::observe:index/monitorV2:MonitorV2::credit-burn",
+      "olds": {
+        "__pulumi_raw_state_delta": {
+          "obj": {
+            "ps": {
+              "actionRules": {
+                "arr": {}
+              },
+              "groupings": {
+                "arr": {
+                  "el": {
+                    "0": {
+                      "obj": {
+                        "ps": {
+                          "columnPath": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "correlationTag": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "linkColumn": {
+                            "plu": {
+                              "i": {
+                                "obj": {}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "inputs": {
+                "map": {}
+              },
+              "noDataRules": {
+                "plu": {
+                  "i": {}
+                }
+              },
+              "ruleTemplate": {
+                "plu": {
+                  "i": {}
+                }
+              },
+              "rules": {
+                "arr": {
+                  "el": {
+                    "0": {
+                      "obj": {
+                        "ps": {
+                          "anomaly": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "count": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "promote": {
+                            "plu": {
+                              "i": {}
+                            }
+                          },
+                          "threshold": {
+                            "plu": {
+                              "i": {
+                                "obj": {
+                                  "ps": {
+                                    "compareGroups": {
+                                      "arr": {}
+                                    },
+                                    "compareValues": {
+                                      "arr": {
+                                        "el": {
+                                          "0": {
+                                            "obj": {
+                                              "ps": {
+                                                "valueFloat64": {
+                                                  "plu": {
+                                                    "i": {}
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "scheduling": {
+                "plu": {
+                  "i": {}
+                }
+              },
+              "serviceBindings": {
+                "plu": {
+                  "i": {}
+                }
+              },
+              "stages": {
+                "arr": {
+                  "el": {
+                    "0": {
+                      "obj": {}
+                    }
+                  }
+                }
+              }
+            },
+            "renamed": {
+              "actionRules": "actions",
+              "stages": "stage"
+            }
+          }
+        },
+        "actionRules": [],
+        "customVariables": null,
+        "dataStabilizationDelay": "0s",
+        "description": "Credit usage monitor",
+        "disabled": false,
+        "groupings": [
+          {
+            "columnPath": null,
+            "correlationTag": null,
+            "linkColumn": {
+              "name": "Dashboard"
+            }
+          }
+        ],
+        "iconUrl": "",
+        "id": "1414010",
+        "inputs": {
+          "usage": "o:::dataset:41042069"
+        },
+        "lookbackTime": "10m0s",
+        "maxAlertsPerHour": -1,
+        "name": "credit-burn",
+        "noDataRules": null,
+        "oid": "o:::monitorv2:1414010",
+        "ruleKind": "threshold",
+        "ruleTemplate": null,
+        "rules": [
+          {
+            "anomaly": null,
+            "count": null,
+            "level": "error",
+            "promote": null,
+            "threshold": {
+              "aggregation": "all_of",
+              "compareGroups": [],
+              "compareValues": [
+                {
+                  "compareFn": "greater",
+                  "valueBool": null,
+                  "valueDuration": null,
+                  "valueFloat64": 100,
+                  "valueInt64": null,
+                  "valueString": null,
+                  "valueTimestamp": null
+                }
+              ],
+              "valueColumnName": "A_credits_sum"
+            }
+          }
+        ],
+        "scheduling": null,
+        "serviceBindings": null,
+        "stages": [
+          {
+            "alias": "",
+            "input": "",
+            "outputStage": false,
+            "pipeline": "align 1m, frame(back: 1h), A_credits_sum:sum(m(\"credits_adhoc_query\"))\naggregate A_credits_sum:sum(A_credits_sum), group_by(^Dashboard...)"
+          }
+        ],
+        "workspace": "o:::workspace:41042069"
+      },
+      "news": {
+        "__defaults": [
+          "maxAlertsPerHour"
+        ],
+        "dataStabilizationDelay": "0s",
+        "description": "Credit usage monitor (revised)",
+        "groupings": [
+          {
+            "__defaults": [],
+            "linkColumn": {
+              "__defaults": [],
+              "name": "Dashboard"
+            }
+          }
+        ],
+        "inputs": {
+          "usage": "o:::dataset:41042069"
+        },
+        "lookbackTime": "10m0s",
+        "maxAlertsPerHour": -1,
+        "name": "credit-burn",
+        "ruleKind": "threshold",
+        "rules": [
+          {
+            "__defaults": [],
+            "level": "error",
+            "threshold": {
+              "__defaults": [],
+              "aggregation": "all_of",
+              "compareValues": [
+                {
+                  "__defaults": [],
+                  "compareFn": "greater",
+                  "valueFloat64": 100
+                }
+              ],
+              "valueColumnName": "A_credits_sum"
+            }
+          }
+        ],
+        "stages": [
+          {
+            "__defaults": [],
+            "pipeline": "align 1m, frame(back: 1h), A_credits_sum:sum(m(\"credits_adhoc_query\"))\naggregate A_credits_sum:sum(A_credits_sum), group_by(^Dashboard...)"
+          }
+        ]
+      }
+    },
+    "response": {
+      "changes": "DIFF_SOME",
+      "diffs": [
+        "description"
+      ],
+      "detailedDiff": {
+        "description": {
+          "kind": "UPDATE"
+        }
+      },
+      "hasDetailedDiff": true
+    }
+  }
+]

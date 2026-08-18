@@ -1,0 +1,3 @@
+name: observe
+description: A Pulumi resource provider for observe.
+language: schema

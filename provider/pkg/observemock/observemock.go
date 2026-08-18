@@ -1,0 +1,506 @@
+// Copyright 2025, Pulumi Corporation.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package observemock implements an in-memory stand-in for the Observe meta
+// (GraphQL) API at https://<customer>.<domain>/v1/meta.
+//
+// It exists so that the provider's Create/Read/Update/Delete paths can be
+// exercised end to end in `go test` with no Observe account, no credentials and
+// no network. The upstream client hardcodes its base URL from the `customer` and
+// `domain` provider settings, so Start also swaps http.DefaultTransport for one
+// that dials this server regardless of the hostname requested. That override is
+// reverted by t.Cleanup.
+//
+// Fidelity: the server is an echo store, not a reimplementation of Observe. A
+// create/update records the GraphQL `input` variable verbatim, stamps the
+// server-assigned fields onto it (id, workspaceId, createdBy, createdDate,
+// rollupStatus) and returns it. This is sound because Observe's MonitorV2Input
+// and MonitorV2 GraphQL types are field-for-field aligned on everything the
+// provider reads back, which is exactly the property these tests need to hold.
+// What the mock does verify for real is the wire contract: bearer auth format,
+// operation names, variable shapes, id lifecycle and not-found behaviour.
+package observemock
+
+import (
+	"context"
+	"crypto/tls"
+	"encoding/json"
+	"fmt"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"strconv"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+)
+
+// Customer is the customer ID the mock expects in the Authorization header.
+const Customer = "180002000001"
+
+// APIToken is the bearer token the mock accepts.
+const APIToken = "test-token-not-a-real-credential"
+
+// Domain is the fake Observe domain. Requests to it are redirected to the
+// in-process listener by the transport installed in Start.
+const Domain = "observe-mock.test"
+
+// WorkspaceID is the single workspace the mock reports.
+const WorkspaceID = "41042069"
+
+// Request is one recorded GraphQL call, exposed so tests can assert on the wire
+// traffic the provider produced.
+type Request struct {
+	OperationName string
+	Variables     map[string]any
+	Authorization string
+}
+
+// Server is a running mock Observe API.
+type Server struct {
+	t    *testing.T
+	http *httptest.Server
+
+	mu       sync.Mutex
+	nextID   int64
+	monitors map[string]map[string]any
+	actions  map[string]map[string]any
+	requests []Request
+
+	// failOps maps an operation name to the error it should return once.
+	failOps map[string]string
+}
+
+// FailOperation makes the next call to the named GraphQL operation return msg as
+// a top-level GraphQL error, so tests can exercise error propagation without a
+// real API. The injection is consumed by the first matching call.
+func (s *Server) FailOperation(operation, msg string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.failOps[operation] = msg
+}
+
+// transportMu serializes ownership of http.DefaultTransport. Start rewrites that
+// global so the upstream client -- which builds its own base URL and offers no
+// endpoint override -- can be redirected here. Two mocks cannot own it at once,
+// so tests that call Start must not call t.Parallel; Start enforces that rather
+// than letting requests silently cross between servers.
+var transportMu sync.Mutex
+
+// Start brings up the mock and points the process's default HTTP transport at
+// it. Returns the server; it is closed and the transport restored on cleanup.
+//
+// Start must not be called from a parallel test: it takes exclusive ownership of
+// http.DefaultTransport for the duration of the test.
+func Start(t *testing.T) *Server {
+	t.Helper()
+	transportMu.Lock()
+
+	s := &Server{
+		t:        t,
+		nextID:   1414010,
+		monitors: map[string]map[string]any{},
+		actions:  map[string]map[string]any{},
+		failOps:  map[string]string{},
+	}
+	s.http = httptest.NewTLSServer(http.HandlerFunc(s.handle))
+
+	addr := s.http.Listener.Addr().String()
+	prev := http.DefaultTransport
+	http.DefaultTransport = &http.Transport{
+		// Redirect every dial, whatever the hostname, at the mock listener. The
+		// upstream client builds https://<customer>.<domain> itself and does not
+		// accept an endpoint override, so this is the seam.
+		DialContext: func(ctx context.Context, network, _ string) (net.Conn, error) {
+			var d net.Dialer
+			return d.DialContext(ctx, network, addr)
+		},
+		//nolint:gosec // Test-only: the certificate is generated by httptest.
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+	}
+	t.Cleanup(func() {
+		http.DefaultTransport = prev
+		s.http.Close()
+		transportMu.Unlock()
+	})
+
+	return s
+}
+
+// Requests returns a copy of the recorded GraphQL traffic.
+func (s *Server) Requests() []Request {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := make([]Request, len(s.requests))
+	copy(out, s.requests)
+	return out
+}
+
+// OperationNames returns just the operation names seen, in order.
+func (s *Server) OperationNames() []string {
+	reqs := s.Requests()
+	names := make([]string, len(reqs))
+	for i, r := range reqs {
+		names[i] = r.OperationName
+	}
+	return names
+}
+
+// MonitorCount reports how many monitors currently exist in the store.
+func (s *Server) MonitorCount() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.monitors)
+}
+
+// Monitor returns the stored representation of a monitor, if present.
+func (s *Server) Monitor(id string) (map[string]any, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	m, ok := s.monitors[id]
+	return m, ok
+}
+
+type gqlRequest struct {
+	Query         string         `json:"query"`
+	Variables     map[string]any `json:"variables"`
+	OperationName string         `json:"operationName"`
+}
+
+type gqlError struct {
+	Message string `json:"message"`
+}
+
+type gqlResponse struct {
+	Data   any        `json:"data,omitempty"`
+	Errors []gqlError `json:"errors,omitempty"`
+}
+
+func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+
+	if !strings.HasSuffix(r.URL.Path, "/v1/meta") {
+		s.fail(w, http.StatusNotFound, fmt.Sprintf("unexpected path %q", r.URL.Path))
+		return
+	}
+
+	auth := r.Header.Get("Authorization")
+	if want := fmt.Sprintf("Bearer %s %s", Customer, APIToken); auth != want {
+		// Observe answers a bad bearer token with 401, not a GraphQL error.
+		s.fail(w, http.StatusUnauthorized, "invalid Authorization header")
+		return
+	}
+
+	var req gqlRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		s.fail(w, http.StatusBadRequest, "malformed GraphQL request: "+err.Error())
+		return
+	}
+
+	s.mu.Lock()
+	s.requests = append(s.requests, Request{
+		OperationName: req.OperationName,
+		Variables:     req.Variables,
+		Authorization: auth,
+	})
+	failWith := s.failOps[req.OperationName]
+	delete(s.failOps, req.OperationName)
+	s.mu.Unlock()
+
+	if failWith != "" {
+		writeJSON(w, gqlResponse{Errors: []gqlError{{Message: failWith}}})
+		return
+	}
+
+	data, err := s.dispatch(req)
+	if err != nil {
+		writeJSON(w, gqlResponse{Errors: []gqlError{{Message: err.Error()}}})
+		return
+	}
+	writeJSON(w, gqlResponse{Data: data})
+}
+
+func (s *Server) dispatch(req gqlRequest) (any, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	v := req.Variables
+	switch req.OperationName {
+	case "listWorkspaces":
+		return map[string]any{"workspaces": []any{
+			map[string]any{"id": WorkspaceID, "label": "Default"},
+		}}, nil
+
+	case "lookupWorkspace", "getWorkspace":
+		return map[string]any{"workspace": map[string]any{
+			"id": WorkspaceID, "label": "Default",
+		}}, nil
+
+	case "saveMonitorV2WithActions":
+		input, err := objectVar(v, "input")
+		if err != nil {
+			return nil, err
+		}
+		id, isUpdate := stringVar(v, "monitorId")
+		if isUpdate {
+			if _, ok := s.monitors[id]; !ok {
+				return nil, fmt.Errorf("monitor %q not found", id)
+			}
+		} else {
+			id = s.mintID()
+		}
+		monitor := s.materializeMonitor(id, input, v["actions"])
+		s.monitors[id] = monitor
+		return map[string]any{"monitorV2": monitor}, nil
+
+	case "createMonitorV2":
+		input, err := objectVar(v, "input")
+		if err != nil {
+			return nil, err
+		}
+		id := s.mintID()
+		monitor := s.materializeMonitor(id, input, nil)
+		s.monitors[id] = monitor
+		return map[string]any{"monitorV2": monitor}, nil
+
+	case "updateMonitorV2":
+		input, err := objectVar(v, "input")
+		if err != nil {
+			return nil, err
+		}
+		id, _ := stringVar(v, "id")
+		if _, ok := s.monitors[id]; !ok {
+			return nil, fmt.Errorf("monitor %q not found", id)
+		}
+		monitor := s.materializeMonitor(id, input, nil)
+		s.monitors[id] = monitor
+		return map[string]any{"monitorV2": monitor}, nil
+
+	case "getMonitorV2":
+		id, _ := stringVar(v, "id")
+		monitor, ok := s.monitors[id]
+		if !ok {
+			return nil, fmt.Errorf("monitor %q not found", id)
+		}
+		return map[string]any{"monitorV2": monitor}, nil
+
+	case "lookupMonitorV2":
+		name, _ := stringVar(v, "nameExact")
+		results := []any{}
+		for _, m := range s.monitors {
+			if m["name"] == name {
+				results = append(results, m)
+			}
+		}
+		return map[string]any{"monitorV2s": map[string]any{"results": results}}, nil
+
+	case "deleteMonitorV2":
+		id, _ := stringVar(v, "id")
+		if _, ok := s.monitors[id]; !ok {
+			return nil, fmt.Errorf("monitor %q not found", id)
+		}
+		delete(s.monitors, id)
+		return map[string]any{"resultStatus": okStatus()}, nil
+
+	case "createMonitorV2Action":
+		input, err := objectVar(v, "input")
+		if err != nil {
+			return nil, err
+		}
+		id := s.mintID()
+		action := s.materializeAction(id, input)
+		s.actions[id] = action
+		return map[string]any{"monitorV2Action": action}, nil
+
+	case "updateMonitorV2Action":
+		input, err := objectVar(v, "input")
+		if err != nil {
+			return nil, err
+		}
+		id, _ := stringVar(v, "id")
+		if _, ok := s.actions[id]; !ok {
+			return nil, fmt.Errorf("monitor action %q not found", id)
+		}
+		action := s.materializeAction(id, input)
+		s.actions[id] = action
+		return map[string]any{"monitorV2Action": action}, nil
+
+	case "getMonitorV2Action":
+		id, _ := stringVar(v, "id")
+		action, ok := s.actions[id]
+		if !ok {
+			return nil, fmt.Errorf("monitor action %q not found", id)
+		}
+		return map[string]any{"monitorV2Action": action}, nil
+
+	case "searchMonitorV2Action":
+		name, _ := stringVar(v, "nameExact")
+		results := []any{}
+		for _, a := range s.actions {
+			if a["name"] == name {
+				results = append(results, a)
+			}
+		}
+		return map[string]any{"monitorV2Actions": map[string]any{"results": results}}, nil
+
+	case "deleteMonitorV2Action":
+		id, _ := stringVar(v, "id")
+		if _, ok := s.actions[id]; !ok {
+			return nil, fmt.Errorf("monitor action %q not found", id)
+		}
+		delete(s.actions, id)
+		return map[string]any{"resultStatus": okStatus()}, nil
+
+	default:
+		return nil, fmt.Errorf("observemock: unimplemented operation %q", req.OperationName)
+	}
+}
+
+// materializeMonitor turns a MonitorV2Input into a MonitorV2. The two GraphQL
+// types share field names for everything the provider reads back, so the input
+// is copied through and only server-owned fields are stamped on.
+func (s *Server) materializeMonitor(id string, input map[string]any, actions any) map[string]any {
+	out := deepCopy(input)
+
+	out["id"] = id
+	out["workspaceId"] = WorkspaceID
+	out["createdBy"] = "1"
+	out["createdDate"] = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC).Format(time.RFC3339)
+	out["rollupStatus"] = "Running"
+	if _, ok := out["disabled"]; !ok {
+		out["disabled"] = false
+	}
+
+	// MonitorV2ActionAndRelationInput -> MonitorV2ActionRule.
+	rules := []any{}
+	for _, raw := range asSlice(actions) {
+		rel, ok := raw.(map[string]any)
+		if !ok {
+			continue
+		}
+		rule := map[string]any{
+			"levels":                rel["levels"],
+			"conditions":            rel["conditions"],
+			"sendEndNotifications":  rel["sendEndNotifications"],
+			"sendRemindersInterval": rel["sendRemindersInterval"],
+		}
+		switch {
+		case rel["actionID"] != nil:
+			actionID := fmt.Sprint(rel["actionID"])
+			rule["actionID"] = actionID
+			if stored, ok := s.actions[actionID]; ok {
+				rule["definition"] = definitionOf(stored)
+			} else {
+				rule["definition"] = map[string]any{"inline": false, "type": "Email"}
+			}
+		case rel["action"] != nil:
+			// Inline action: Observe persists it and hands back a real ID.
+			inlineID := s.mintID()
+			inline, _ := rel["action"].(map[string]any)
+			stored := s.materializeAction(inlineID, inline)
+			stored["inline"] = true
+			s.actions[inlineID] = stored
+			rule["actionID"] = inlineID
+			rule["definition"] = definitionOf(stored)
+		}
+		rules = append(rules, rule)
+	}
+	out["actionRules"] = rules
+
+	return out
+}
+
+func (s *Server) materializeAction(id string, input map[string]any) map[string]any {
+	out := deepCopy(input)
+	out["id"] = id
+	out["workspaceId"] = WorkspaceID
+	out["createdBy"] = "1"
+	out["createdDate"] = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC).Format(time.RFC3339)
+	if _, ok := out["inline"]; !ok {
+		out["inline"] = false
+	}
+	return out
+}
+
+// definitionOf projects a stored action onto MonitorV2ActionDefinition.
+func definitionOf(action map[string]any) map[string]any {
+	return map[string]any{
+		"inline":      action["inline"],
+		"type":        action["type"],
+		"email":       action["email"],
+		"webhook":     action["webhook"],
+		"description": action["description"],
+	}
+}
+
+func (s *Server) mintID() string {
+	id := strconv.FormatInt(s.nextID, 10)
+	s.nextID++
+	return id
+}
+
+func okStatus() map[string]any {
+	return map[string]any{"success": true, "errorMessage": "", "detailedInfo": nil}
+}
+
+func objectVar(vars map[string]any, key string) (map[string]any, error) {
+	v, ok := vars[key].(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("expected object variable %q, got %T", key, vars[key])
+	}
+	return v, nil
+}
+
+func stringVar(vars map[string]any, key string) (string, bool) {
+	v, ok := vars[key].(string)
+	return v, ok && v != ""
+}
+
+func asSlice(v any) []any {
+	s, _ := v.([]any)
+	return s
+}
+
+func deepCopy(in map[string]any) map[string]any {
+	out := make(map[string]any, len(in))
+	for k, v := range in {
+		out[k] = deepCopyValue(v)
+	}
+	return out
+}
+
+func deepCopyValue(v any) any {
+	switch t := v.(type) {
+	case map[string]any:
+		return deepCopy(t)
+	case []any:
+		out := make([]any, len(t))
+		for i, e := range t {
+			out[i] = deepCopyValue(e)
+		}
+		return out
+	default:
+		return v
+	}
+}
+
+func (s *Server) fail(w http.ResponseWriter, code int, msg string) {
+	w.WriteHeader(code)
+	writeJSON(w, gqlResponse{Errors: []gqlError{{Message: msg}}})
+}
+
+func writeJSON(w http.ResponseWriter, v any) {
+	_ = json.NewEncoder(w).Encode(v)
+}
