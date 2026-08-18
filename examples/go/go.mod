@@ -3,7 +3,7 @@ module observe-monitors-go
 go 1.25.11
 
 require (
-	github.com/pulumi/pulumi-observe/sdk/go v0.0.0
+	github.com/Harshal96/pulumi-observeinc-monitors/sdk/go v0.0.0
 	github.com/pulumi/pulumi/sdk/v3 v3.258.0
 )
 
@@ -121,4 +121,4 @@ require (
 
 // The Go SDK is not published yet. Drop this replace once it is on the module
 // proxy; until then `make build_go` generates it into ../../sdk/go.
-replace github.com/pulumi/pulumi-observe/sdk/go => ../../sdk/go
+replace github.com/Harshal96/pulumi-observeinc-monitors/sdk/go => ../../sdk/go

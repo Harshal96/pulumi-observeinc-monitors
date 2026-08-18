@@ -29,7 +29,7 @@ import (
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge/tokens"
 	shimv2 "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim/sdk-v2"
 
-	"github.com/pulumi/pulumi-observe/provider/pkg/version"
+	"github.com/Harshal96/pulumi-observeinc-monitors/provider/pkg/version"
 )
 
 const (
@@ -43,6 +43,19 @@ const (
 	// split would have to be maintained by hand and would churn tokens every time
 	// upstream adds a resource. See docs/DESIGN.md ยง"Token strategy".
 	mainMod = "index"
+
+	// v1MonitorDeprecation is attached to the v1 monitor resources and data
+	// sources below. Every monitor in this project is written against V2;
+	// V1 is superseded upstream and kept bridged only so that importing an
+	// existing v1 monitor does not become a breaking removal.
+	v1MonitorDeprecation = "observe_monitor (v1) is superseded by observe_monitor_v2. " +
+		"New monitors should use the MonitorV2 resource; see examples/."
+
+	v1MonitorResource           = "observe_monitor"
+	v1MonitorActionResource     = "observe_monitor_action"
+	v1MonitorAttachmentResource = "observe_monitor_action_attachment"
+	v1MonitorDataSource         = "observe_monitor"
+	v1MonitorActionDataSource   = "observe_monitor_action"
 )
 
 // upstreamLicense records the license of observeinc/terraform-provider-observe so
@@ -59,10 +72,11 @@ func Provider() tfbridge.ProviderInfo {
 		P:           shimv2.NewProvider(observe.Provider()),
 		Name:        "observe",
 		DisplayName: "Observe",
-		Publisher:   "Pulumi",
-		// LogoURL is intentionally unset: the Pulumi Registry requires a logo the
-		// vendor has licensed for that use, which is a question for Observe at
-		// donation time rather than something to guess at here.
+		// Independently maintained; not an official Pulumi or Observe package.
+		// See docs/DESIGN.md for why this project exists and who maintains it.
+		Publisher: "Harshal Parekh",
+		// LogoURL is intentionally unset: using Observe's logo without their
+		// sign-off would be a trademark problem for an unofficial package.
 		Description: "A Pulumi package for creating and managing Observe resources.",
 		Keywords: []string{
 			"pulumi",
@@ -74,7 +88,7 @@ func Provider() tfbridge.ProviderInfo {
 		},
 		License:    "Apache-2.0",
 		Homepage:   "https://www.pulumi.com",
-		Repository: "https://github.com/pulumi/pulumi-observe",
+		Repository: "https://github.com/Harshal96/pulumi-observeinc-monitors",
 
 		// GitHubOrg and UpstreamRepoPath let tfgen locate upstream docs so that
 		// generated SDK doc comments and registry pages mirror the Terraform docs.
@@ -94,7 +108,9 @@ func Provider() tfbridge.ProviderInfo {
 		DataSources: dataSourceInfo(),
 
 		JavaScript: &tfbridge.JavaScriptInfo{
-			PackageName:          "@pulumi/observe",
+			// Not "@pulumi/observe": that scope is reserved for packages Pulumi
+			// itself publishes, and this is an independently maintained bridge.
+			PackageName:          "pulumi-observeinc-monitors",
 			RespectSchemaVersion: true,
 			Dependencies: map[string]string{
 				"@pulumi/pulumi": "^3.0.0",
@@ -105,7 +121,7 @@ func Provider() tfbridge.ProviderInfo {
 			},
 		},
 		Python: &tfbridge.PythonInfo{
-			PackageName:          "pulumi_observe",
+			PackageName:          "pulumi_observeinc_monitors",
 			RespectSchemaVersion: true,
 			PyProject:            struct{ Enabled bool }{true},
 			Requires: map[string]string{
@@ -114,7 +130,7 @@ func Provider() tfbridge.ProviderInfo {
 		},
 		Golang: &tfbridge.GolangInfo{
 			ImportBasePath: filepath.Join(
-				"github.com/pulumi/pulumi-observe/sdk/",
+				"github.com/Harshal96/pulumi-observeinc-monitors/sdk/",
 				tfbridge.GetModuleMajorVersion(version.Version),
 				"go",
 				"observe",
@@ -130,7 +146,10 @@ func Provider() tfbridge.ProviderInfo {
 			},
 		},
 		Java: &tfbridge.JavaInfo{
-			BasePackage: "com.pulumi",
+			// Not "com.pulumi": that groupId is domain-verified to Pulumi Inc on
+			// Maven Central. "io.github.<user>" is the conventional groupId for an
+			// independently published, GitHub-hosted package.
+			BasePackage: "io.github.harshal96",
 		},
 	}
 
@@ -230,8 +249,7 @@ func configInfo() map[string]*tfbridge.SchemaInfo {
 // handled by the SingleModule token strategy plus bridge defaults.
 func resourceInfo() map[string]*tfbridge.ResourceInfo {
 	return map[string]*tfbridge.ResourceInfo{
-		// Monitors are the headline resource; give them curated docs and a
-		// CSharpName that does not collide with the v1 Monitor type.
+		// Monitors are the headline resource; give them curated docs.
 		"observe_monitor_v2": {
 			Docs: &tfbridge.DocInfo{AllowMissing: false},
 			Fields: map[string]*tfbridge.SchemaInfo{
@@ -249,11 +267,16 @@ func resourceInfo() map[string]*tfbridge.ResourceInfo {
 		"observe_monitor_v2_action": {
 			Docs: &tfbridge.DocInfo{AllowMissing: false},
 		},
-		// The v1 monitor stack is superseded by monitor_v2 upstream. Keep it
-		// bridged for migration, but flag it in the generated docs.
-		"observe_monitor":                   {},
-		"observe_monitor_action":            {},
-		"observe_monitor_action_attachment": {},
+
+		// The v1 monitor stack is superseded upstream by monitor_v2 and is not
+		// used in this project: every monitor here is written against V2. Kept
+		// bridged, since upstream still ships it and dropping it outright would
+		// be a breaking removal for anyone who imports an old monitor, but
+		// deprecated in the Pulumi schema so `pulumi preview` says so up front
+		// rather than a user discovering it only by reading upstream's docs.
+		v1MonitorResource:           {DeprecationMessage: v1MonitorDeprecation},
+		v1MonitorActionResource:     {DeprecationMessage: v1MonitorDeprecation},
+		v1MonitorAttachmentResource: {DeprecationMessage: v1MonitorDeprecation},
 	}
 }
 
@@ -272,6 +295,10 @@ func dataSourceInfo() map[string]*tfbridge.DataSourceInfo {
 		"observe_monitor_v2_action": {},
 		"observe_workspace":         {},
 		"observe_dataset":           {},
+
+		// See the matching deprecation on the v1 monitor resources above.
+		v1MonitorDataSource:       {DeprecationMessage: v1MonitorDeprecation},
+		v1MonitorActionDataSource: {DeprecationMessage: v1MonitorDeprecation},
 	}
 }
 
@@ -279,7 +306,7 @@ func dataSourceInfo() map[string]*tfbridge.DataSourceInfo {
 // Pulumi registry.
 func docEditRules(defaults []tfbridge.DocsEdit) []tfbridge.DocsEdit {
 	replacements := []struct{ from, to string }{
-		{"terraform-provider-observe", "pulumi-observe"},
+		{"terraform-provider-observe", "pulumi-observeinc-monitors"},
 		{"Terraform Registry", "Pulumi Registry"},
 		{"the Terraform state", "the Pulumi state"},
 		{"Terraform limitations", "provider limitations"},

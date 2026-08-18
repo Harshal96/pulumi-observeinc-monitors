@@ -1,6 +1,10 @@
+# PACK is the Pulumi package/schema name ("observe:index/..." tokens, binary
+# names). It intentionally does not match REPO: it tracks the product
+# (observeinc/observe upstream), while REPO is this repository's actual name.
 PACK            := observe
-ORG             := pulumi
-PROJECT         := github.com/$(ORG)/pulumi-$(PACK)
+ORG             := Harshal96
+REPO            := pulumi-observeinc-monitors
+PROJECT         := github.com/$(ORG)/$(REPO)
 PROVIDER_PATH   := provider
 VERSION_PATH    := $(PROVIDER_PATH)/pkg/version.Version
 CODEGEN         := pulumi-tfgen-$(PACK)
@@ -113,7 +117,3 @@ install: provider
 .PHONY: clean
 clean:
 	rm -rf bin sdk/nodejs sdk/python sdk/go sdk/dotnet sdk/java
-
-.PHONY: ci-mgmt
-ci-mgmt: .ci-mgmt.yaml
-	go run github.com/pulumi/ci-mgmt/provider-ci@master generate

@@ -6,7 +6,7 @@
         "typescript": "^5.9.3"
     },
     "dependencies": {
-        "@pulumi/observe": "file:../../sdk/nodejs/bin",
-        "@pulumi/pulumi": "^3.258.0"
+        "@pulumi/pulumi": "^3.258.0",
+        "pulumi-observeinc-monitors": "file:../../sdk/nodejs/bin"
     }
 }

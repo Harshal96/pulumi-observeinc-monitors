@@ -28,7 +28,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"github.com/pulumi/pulumi-observe/provider/pkg/observemock"
+	"github.com/Harshal96/pulumi-observeinc-monitors/provider/pkg/observemock"
 )
 
 const monitorV2URN = "urn:pulumi:test::observe::observe:index/monitorV2:MonitorV2::credit-burn"

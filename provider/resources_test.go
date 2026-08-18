@@ -35,6 +35,20 @@ func TestProviderIsWellFormed(t *testing.T) {
 	require.NotNil(t, prov.TFProviderLicense)
 	assert.Equal(t, tfbridge.MPL20LicenseType, *prov.TFProviderLicense,
 		"upstream is MPL-2.0; attribution must survive refactors")
+
+	// This is an independently maintained project, not an official Pulumi or
+	// Observe package (see docs/DESIGN.md §9). These fields are the surface a
+	// careless copy-paste from a real Pulumi-owned provider would get wrong.
+	assert.Equal(t, "https://github.com/Harshal96/pulumi-observeinc-monitors", prov.Repository)
+	assert.NotEqual(t, "Pulumi", prov.Publisher,
+		"Publisher must not claim this is a Pulumi-maintained package")
+	require.NotNil(t, prov.JavaScript)
+	assert.NotContains(t, prov.JavaScript.PackageName, "@pulumi/",
+		"the @pulumi npm scope is reserved for Pulumi's own publishes")
+	require.NotNil(t, prov.Java)
+	assert.NotEqual(t, "com.pulumi", prov.Java.BasePackage,
+		"com.pulumi is a Maven Central groupId domain-verified to Pulumi Inc")
+
 	require.NoError(t, prov.Validate(context.Background()))
 }
 
@@ -281,6 +295,41 @@ func TestDocEditRulesRewriteTerraformProse(t *testing.T) {
 		[]byte("note that we use -1 in the Terraform state to indicate null"))
 	require.NoError(t, err)
 	assert.Equal(t, "note that we use -1 in the Pulumi state to indicate null", string(got))
+}
+
+// TestV1MonitorsAreDeprecated locks in the decision recorded in
+// docs/DESIGN.md §9.4: the v1 monitor stack is superseded upstream by
+// MonitorV2, every monitor in examples/ is written against V2, and V1 stays
+// bridged only so importing a pre-existing v1 monitor is not a breaking
+// removal. It must carry a deprecation message so `pulumi preview` says so.
+func TestV1MonitorsAreDeprecated(t *testing.T) {
+	t.Parallel()
+	schema := renderSchema(t)
+
+	for _, tok := range []string{
+		"observe:index/monitor:Monitor",
+		"observe:index/monitorAction:MonitorAction",
+		"observe:index/monitorActionAttachment:MonitorActionAttachment",
+	} {
+		res, ok := schema.Resources[tok]
+		require.True(t, ok, tok)
+		assert.NotEmpty(t, res.DeprecationMessage, "%s should be deprecated", tok)
+	}
+
+	for _, tok := range []string{
+		"observe:index/getMonitor:getMonitor",
+		"observe:index/getMonitorAction:getMonitorAction",
+	} {
+		fn, ok := schema.Functions[tok]
+		require.True(t, ok, tok)
+		assert.NotEmpty(t, fn.DeprecationMessage, "%s should be deprecated", tok)
+	}
+
+	// MonitorV2 itself must stay clean, or the deprecation message is on the
+	// wrong resource.
+	v2, ok := schema.Resources["observe:index/monitorV2:MonitorV2"]
+	require.True(t, ok)
+	assert.Empty(t, v2.DeprecationMessage)
 }
 
 // TestUpstreamResourceCoverage fails loudly when upstream adds resources, so

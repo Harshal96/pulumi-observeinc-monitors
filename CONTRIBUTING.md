@@ -20,8 +20,8 @@ so where a change belongs depends on what it is.
 Requires Go 1.24+ and the [Pulumi CLI](https://www.pulumi.com/docs/install/).
 
 ```bash
-git clone --recurse-submodules https://github.com/pulumi/pulumi-observe
-cd pulumi-observe
+git clone --recurse-submodules https://github.com/Harshal96/pulumi-observeinc-monitors
+cd pulumi-observeinc-monitors
 make provider
 make test
 ```

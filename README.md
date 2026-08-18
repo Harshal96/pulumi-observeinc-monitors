@@ -1,4 +1,4 @@
-# Pulumi Observe provider
+# pulumi-observeinc-monitors
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
@@ -31,16 +31,16 @@ Complete programs in all five languages are in [`examples/`](examples).
 ## Installing
 
 > [!NOTE]
-> This package is not yet published to the Pulumi Registry. Until it is, build it
-> from source with the instructions under [Developing](#developing).
-
-Once published:
+> Not published to any language registry — this is a single-maintainer project,
+> consumed directly from source. Build it with the instructions under
+> [Developing](#developing), then point your project at the local `sdk/` output
+> the way [`examples/`](examples) does.
 
 ```bash
-npm install @pulumi/observe                # Node.js
-pip install pulumi-observe                 # Python
-go get github.com/pulumi/pulumi-observe/sdk/go/observe   # Go
-dotnet add package Pulumi.Observe          # .NET
+npm install pulumi-observeinc-monitors                       # Node.js — sdk/nodejs/bin
+pip install pulumi-observeinc-monitors                       # Python  — sdk/python
+go get github.com/Harshal96/pulumi-observeinc-monitors/sdk/go/observe  # Go — sdk/go
+dotnet add package Pulumi.Observe                             # .NET   — sdk/dotnet
 ```
 
 ## Configuring
@@ -83,26 +83,32 @@ Full details, including the OIDC flow for GitHub Actions and Kubernetes, are in
 
 This is a **bridged** provider. It wraps
 [`observeinc/terraform-provider-observe`](https://github.com/observeinc/terraform-provider-observe)
-with [`pulumi-terraform-bridge`](https://github.com/pulumi/pulumi-terraform-bridge),
-the same way [`pulumi-datadog`](https://github.com/pulumi/pulumi-datadog) wraps
-Datadog's Terraform provider. Observe's own provider stays the source of truth
-for the API; this repository owns the Pulumi mapping, the generated schema, the
-SDKs, and the tests that keep the public surface stable.
+with [`pulumi-terraform-bridge`](https://github.com/pulumi/pulumi-terraform-bridge) —
+the same technique Pulumi uses for its own vendor packages (e.g.
+[`pulumi-datadog`](https://github.com/pulumi/pulumi-datadog) over Datadog's
+Terraform provider). This repository is an independent, single-maintainer
+project built the same way, not an official Pulumi or Observe package.
+Observe's own provider stays the source of truth for the API; this repository
+owns the Pulumi mapping, the generated schema, the SDKs, and the tests that keep
+the public surface stable.
 
 The upstream provider is a git submodule at [`upstream/`](upstream), pinned to a
 release tag (currently `v0.14.66`).
 
 All 46 upstream resources and 28 data sources are exposed, including
 `MonitorV2`, `MonitorV2Action`, `Dataset`, `Dashboard`, `Channel` and the RBAC
-resources.
+resources. The v1 monitor resources (`Monitor`, `MonitorAction`,
+`MonitorActionAttachment`) are bridged but marked deprecated in the schema —
+they are superseded upstream by `MonitorV2` and nothing in this project's
+examples uses them.
 
 ## Developing
 
 Requires Go 1.24+ and the [Pulumi CLI](https://www.pulumi.com/docs/install/).
 
 ```bash
-git clone --recurse-submodules https://github.com/pulumi/pulumi-observe
-cd pulumi-observe
+git clone --recurse-submodules https://github.com/Harshal96/pulumi-observeinc-monitors
+cd pulumi-observeinc-monitors
 make provider          # generate the schema and build the provider binary
 make test              # run the full test suite
 make build_sdks        # generate SDKs for all five languages
@@ -146,8 +152,10 @@ Review the schema diff before committing: it is the public API.
 ## Status
 
 Pre-1.0. The mapping is complete and tested, but token and property names are not
-yet frozen. See [docs/DESIGN.md §9](docs/DESIGN.md#9-open-questions-for-the-pulumi-review)
-for the open questions ahead of a 1.0 commitment.
+yet frozen. Maintained by a single person ([@Harshal96](https://github.com/Harshal96))
+against an Observe enterprise tenant. See
+[docs/DESIGN.md §9](docs/DESIGN.md#9-status-and-open-questions) for what's settled
+and what isn't.
 
 ## License
 

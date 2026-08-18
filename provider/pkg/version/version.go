@@ -16,7 +16,7 @@ package version
 
 // Version is initialized by the Go linker to contain the semver of this build:
 //
-//	-ldflags "-X github.com/pulumi/pulumi-observe/provider/pkg/version.Version=$(VERSION)"
+//	-ldflags "-X github.com/Harshal96/pulumi-observeinc-monitors/provider/pkg/version.Version=$(VERSION)"
 //
 // It falls back to a dev version so that `go test` and `go run` work without
 // linker flags. tfbridge.GetModuleMajorVersion panics on an empty string.

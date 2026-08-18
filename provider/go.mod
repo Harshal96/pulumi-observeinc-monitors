@@ -1,4 +1,4 @@
-module github.com/pulumi/pulumi-observe/provider
+module github.com/Harshal96/pulumi-observeinc-monitors/provider
 
 go 1.25.11
 

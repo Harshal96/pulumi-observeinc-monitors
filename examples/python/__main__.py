@@ -1,7 +1,7 @@
 """Observe monitors declared with Pulumi (Python)."""
 
 import pulumi
-import pulumi_observe as observe
+import pulumi_observeinc_monitors as observe
 
 # Every tenant has a "Default" workspace and the usage metrics dataset, so this
 # program runs against a fresh Observe account with no prior setup.

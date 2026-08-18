@@ -19,8 +19,8 @@ import (
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
 
-	observe "github.com/pulumi/pulumi-observe/provider"
-	"github.com/pulumi/pulumi-observe/provider/pkg/version"
+	observe "github.com/Harshal96/pulumi-observeinc-monitors/provider"
+	"github.com/Harshal96/pulumi-observeinc-monitors/provider/pkg/version"
 )
 
 //go:embed schema.json

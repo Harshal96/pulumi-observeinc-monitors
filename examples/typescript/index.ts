@@ -1,5 +1,5 @@
 import * as pulumi from "@pulumi/pulumi";
-import * as observe from "@pulumi/observe";
+import * as observe from "pulumi-observeinc-monitors";
 
 // Every tenant has a "Default" workspace and the usage metrics dataset, so this
 // program runs against a fresh Observe account with no prior setup.

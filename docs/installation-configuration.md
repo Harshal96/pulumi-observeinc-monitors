@@ -1,18 +1,21 @@
----
-title: Observe Installation & Configuration
-meta_desc: Information on how to install and configure the Observe provider.
-layout: package
----
+# Observe Installation & Configuration
 
 ## Installation
 
-The Observe provider is available as a package in all Pulumi languages:
+Not published to npm, PyPI, NuGet, Maven Central or the Go module proxy — this
+is a single-maintainer project, built from source and consumed directly. See
+[README.md § Developing](../README.md#developing) to build the SDKs, then
+depend on the local `sdk/` output:
 
-* JavaScript/TypeScript: [`@pulumi/observe`](https://www.npmjs.com/package/@pulumi/observe)
-* Python: [`pulumi-observe`](https://pypi.org/project/pulumi-observe/)
-* Go: [`github.com/pulumi/pulumi-observe/sdk/go/observe`](https://pkg.go.dev/github.com/pulumi/pulumi-observe/sdk/go/observe)
-* .NET: [`Pulumi.Observe`](https://www.nuget.org/packages/Pulumi.Observe)
-* Java: [`com.pulumi/observe`](https://central.sonatype.com/artifact/com.pulumi/observe)
+* JavaScript/TypeScript: `sdk/nodejs/bin` (package name `pulumi-observeinc-monitors`)
+* Python: `sdk/python` (package name `pulumi_observeinc_monitors`)
+* Go: [`github.com/Harshal96/pulumi-observeinc-monitors/sdk/go/observe`](https://pkg.go.dev/github.com/Harshal96/pulumi-observeinc-monitors/sdk/go/observe)
+* .NET: `sdk/dotnet` (package `Pulumi.Observe`)
+* Java: `sdk/java` (group `io.github.harshal96`)
+
+[`examples/`](../examples) shows the local-reference pattern for each language
+(`examples/go/go.mod`'s `replace` directive, `examples/typescript`'s
+`file:../../sdk/nodejs/bin` dependency, etc.).
 
 ## Authentication
 

@@ -19,7 +19,7 @@ import (
 
 	"github.com/pulumi/providertest/replay"
 
-	"github.com/pulumi/pulumi-observe/provider/pkg/observemock"
+	"github.com/Harshal96/pulumi-observeinc-monitors/provider/pkg/observemock"
 )
 
 // Golden gRPC replays.

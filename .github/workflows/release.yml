@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   publish:
-    name: publish provider & SDKs
+    name: publish provider binaries
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,20 +36,38 @@ jobs:
       - name: Derive version from tag
         run: echo "PROVIDER_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
 
-      - name: Build provider and SDKs
-        run: make build_sdks PROVIDER_VERSION="${PROVIDER_VERSION}"
-
       - name: Test
         run: make test
 
-      # Publishing to npm, PyPI, NuGet, Maven Central and the Go module proxy is
-      # handled by pulumi/ci-mgmt once this repository is transferred to the
-      # Pulumi organization and the release secrets are in place. Until then the
-      # release job publishes the provider binary only.
-      - uses: goreleaser/goreleaser-action@v6
+      - name: Build provider
+        run: make provider PROVIDER_VERSION="${PROVIDER_VERSION}"
+
+      # Cross-compile the provider binary for the platforms the Pulumi CLI's
+      # plugin installer expects, and package each as
+      # pulumi-resource-observe-v<version>-<os>-<arch>.tar.gz, matching the
+      # layout `pulumi plugin install` looks for.
+      - name: Cross-build release archives
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for platform in darwin-amd64 darwin-arm64 linux-amd64 linux-arm64 windows-amd64; do
+            os="${platform%-*}"
+            arch="${platform#*-}"
+            out="pulumi-resource-observe"
+            [ "$os" = "windows" ] && out="pulumi-resource-observe.exe"
+            GOOS="$os" GOARCH="$arch" go build -C provider \
+              -ldflags "-X github.com/Harshal96/pulumi-observeinc-monitors/provider/pkg/version.Version=${PROVIDER_VERSION}" \
+              -o "../dist/${out}" ./cmd/pulumi-resource-observe
+            tar -czf "dist/pulumi-resource-observe-v${PROVIDER_VERSION}-${os}-${arch}.tar.gz" -C dist "${out}"
+            rm "dist/${out}"
+          done
+
+      # SDKs are not published to npm/PyPI/NuGet/Maven Central by this
+      # workflow. This is a single-maintainer project consumed directly from
+      # source (see README) rather than from public language registries;
+      # revisit if that changes.
+      - name: Attach release archives
+        uses: softprops/action-gh-release@v2
         with:
-          version: latest
-          args: release --clean
-          workdir: provider
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          files: dist/*.tar.gz
+          generate_release_notes: true

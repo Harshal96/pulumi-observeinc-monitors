@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/pulumi/pulumi-observe/sdk/go/observe"
+	"github.com/Harshal96/pulumi-observeinc-monitors/sdk/go/observe"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 

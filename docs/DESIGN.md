@@ -1,7 +1,11 @@
-# pulumi-observe — technical design
+# pulumi-observeinc-monitors — technical design
 
-Status: proposed for donation to the Pulumi organization.
-Package name: `observe`. Repository name: `pulumi-observe`.
+Status: independently maintained, single-maintainer project. Not an official
+Pulumi or Observe package; built the same way Pulumi builds its own bridged
+providers, as a matter of engineering practice rather than affiliation.
+Pulumi package/schema name: `observe` (resources are `observe:index/...`).
+Repository name: `pulumi-observeinc-monitors`. See §9 for how the two differ
+and why.
 
 ---
 
@@ -16,7 +20,10 @@ unchanged infrastructure.
 The reference point for the shape of this project is
 [`pulumi/pulumi-datadog`](https://github.com/pulumi/pulumi-datadog): a Pulumi
 package for a monitoring vendor, maintained by Pulumi, published to the Registry,
-and generated from that vendor's Terraform provider.
+and generated from that vendor's Terraform provider. This project follows the
+same construction — bridge, not reimplement — but is maintained independently,
+by one person, for direct use against an Observe enterprise tenant rather than
+publication to the Pulumi Registry. See §9.
 
 ## 2. Why this is a bridged provider, not a hand-written one
 
@@ -295,12 +302,13 @@ the signal to review.
 
 ### Acceptance tests against a real tenant
 
-Not run in this repository's default CI, because they need Observe credentials
-and create billable objects. Upstream already runs `make testacc` against a real
-tenant. The Pulumi-side equivalent is `examples/` compiled and deployed via
-`pulumi up` in a nightly job with `OBSERVE_CUSTOMER` / `OBSERVE_API_TOKEN`
-secrets; `.ci-mgmt.yaml` carries the environment wiring, with
-`integrationTestProvider: false` until a tenant is provisioned for the project.
+Not run in CI. They would need Observe credentials in a shared runner and would
+create billable objects, and there is no shared runner here — this is a
+single-maintainer project. The maintainer holds an Observe enterprise tenant and
+runs `examples/` by hand against it (`pulumi up` in each example directory) when
+validating a change that Levels 1–3 cannot reach, such as whether Observe
+actually accepts a given OPAL pipeline or whether a monitor fires as expected.
+That is a deliberate, manual gate rather than an automated CI job — see §9.
 
 ## 7. Known upstream issues
 
@@ -320,6 +328,10 @@ that whoever maintains the bridge is not surprised.
    why `PULUMI_MISSING_DOCS_ERROR` is `false`. It should be flipped to `true`
    once upstream closes the gap.
 
+None of these block using the provider — each has a workaround in place (§5.5,
+the examples, the mock's transport override) — but they are worth knowing before
+debugging something that looks like a bridge bug and is actually one of these.
+
 ## 8. Versioning and release
 
 - The upstream provider is a git submodule pinned to a release tag
@@ -330,24 +342,67 @@ that whoever maintains the bridge is not surprised.
 - The package starts at `0.x` while the mapping settles. `1.0.0` is the
   commitment that tokens and property names are stable; the token tests in
   §6 exist so that commitment is enforceable rather than aspirational.
-- Releases publish the provider binary to GitHub Releases and the five SDKs to
-  npm, PyPI, NuGet, Maven Central and the Go module proxy, driven by
-  `.ci-mgmt.yaml` and `pulumi/ci-mgmt`.
+- `.github/workflows/release.yml` cross-compiles the provider binary and attaches
+  it to a GitHub release on a `vX.Y.Z` tag. The five language SDKs are **not**
+  published to npm, PyPI, NuGet, Maven Central or the Go module proxy by that
+  workflow — see §9.3.
 
-## 9. Open questions for the Pulumi review
+## 9. Status and open questions
 
-1. **Repository name.** This document assumes `pulumi-observe`. The upstream
-   Terraform provider is registered as `observeinc/observe`, so `observe` is the
-   consistent package name; confirm before the first publish, since the package
-   name is not changeable afterwards.
-2. **Co-maintenance with Observe.** Datadog-style providers work best when the
-   vendor owns the upstream releases and Pulumi owns the bridge. Observe already
-   ships the Terraform provider on a regular cadence, so the same split applies —
-   worth confirming with Observe before the transfer.
-3. **Monitor V1.** `observe_monitor`, `observe_monitor_action` and
-   `observe_monitor_action_attachment` are superseded upstream by the V2 stack.
-   They stay bridged for migration. Whether to deprecate them in the Pulumi
-   schema ahead of upstream is a call for the reviewers.
-4. **Acceptance-test tenant.** Level 3 above is as far as testing goes without an
-   Observe tenant funded for CI. Provisioning one is a prerequisite for flipping
-   `integrationTestProvider` to `true`.
+This section replaces what would otherwise be an open design review with a
+sole maintainer: each question below is a decision that has been made, recorded
+here so the reasoning survives past the moment it was decided.
+
+### 9.1 Repository name vs. package name
+
+The repository is `pulumi-observeinc-monitors`
+(`github.com/Harshal96/pulumi-observeinc-monitors`); the Pulumi package/schema
+name is `observe`, so resource tokens read `observe:index/monitorV2:MonitorV2`
+rather than something tied to the repo name. These are allowed to differ and
+here deliberately do: the repo name is what this project happens to be called,
+while the package name tracks the product and matches the upstream Terraform
+provider's own registration (`observeinc/observe`). Renaming the *package* name
+to match the repo would touch every generated type across all five SDKs for no
+functional gain; renaming the *repo* was not on the table since it predates this
+design document. `PACK` and `REPO`/`ORG` are separate variables in the Makefile
+for the same reason (§Makefile).
+
+### 9.2 Maintenance
+
+Single-maintainer project — no co-maintenance split with Observe or with Pulumi.
+There is no expectation of donation to the Pulumi organization; it is built the
+same way Pulumi builds its own bridged providers because that is the correct
+engineering approach for this problem (§2), not because it is headed for
+`pulumi/`. Branding fields reflect this: `Publisher` is the maintainer, not
+"Pulumi"; the JavaScript package is unscoped `pulumi-observeinc-monitors` rather
+than `@pulumi/observe` (that npm scope is permission-gated to Pulumi's own
+publishes); the Java `BasePackage` is `io.github.harshal96` rather than
+`com.pulumi` (that Maven Central groupId is domain-verified to Pulumi Inc);
+`LogoURL` is unset because using Observe's logo without their sign-off would be
+a trademark problem for an unofficial package.
+
+### 9.3 Publishing
+
+No npm/PyPI/NuGet/Maven Central publishing is configured. The maintainer
+consumes the SDKs directly from `make build_sdks` output against a real Observe
+enterprise tenant; there is no external user base yet to justify registry
+publication or the credential management it requires. `release.yml` attaches
+provider binaries to GitHub releases, which is enough for `pulumi plugin
+install` to work from a git checkout. Revisit if usage grows past one
+maintainer.
+
+### 9.4 Monitor V1
+
+Resolved: `observe_monitor`, `observe_monitor_action` and
+`observe_monitor_action_attachment` are marked deprecated in the Pulumi schema
+(`v1MonitorDeprecation` in `provider/resources.go`), ahead of upstream doing the
+same. Every monitor in `examples/` is written against `MonitorV2`; V1 is kept
+bridged only so that importing a pre-existing V1 monitor is not a breaking
+removal, not because new usage is expected.
+
+### 9.5 Acceptance-test tenant
+
+Resolved by not needing one in CI: the maintainer holds an Observe enterprise
+tenant and runs acceptance checks manually (§6, "Acceptance tests against a real
+tenant"). There is no plan to fund a second, CI-dedicated tenant while this
+remains a single-maintainer project.

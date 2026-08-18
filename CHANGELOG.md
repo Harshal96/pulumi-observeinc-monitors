@@ -28,3 +28,14 @@ All notable changes to this project are documented here. The format is based on
   field.
 - Auto-naming is enabled provider-wide, so `name` is optional and Pulumi appends
   a stack-unique suffix. Pass `name` explicitly to opt out.
+- The v1 monitor resources and data sources (`Monitor`, `MonitorAction`,
+  `MonitorActionAttachment`) are marked deprecated in the schema. They stay
+  bridged for anyone importing an existing v1 monitor, but every example here
+  uses `MonitorV2`.
+- Confirmed as an independently maintained project, not an official Pulumi or
+  Observe package: Go module path, `Repository`/`Homepage`, and `Publisher` now
+  point at this repository and its maintainer rather than `pulumi/pulumi-observe`.
+  The JavaScript, Python and Java SDK package identifiers were moved off the
+  `@pulumi`/`com.pulumi` namespaces, which are reserved for Pulumi's own
+  publishes, to `pulumi-observeinc-monitors` / `pulumi_observeinc_monitors` /
+  `io.github.harshal96` respectively.

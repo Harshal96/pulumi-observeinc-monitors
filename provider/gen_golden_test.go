@@ -25,7 +25,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/pulumi/pulumi-observe/provider/pkg/observemock"
+	"github.com/Harshal96/pulumi-observeinc-monitors/provider/pkg/observemock"
 )
 
 // TestRecordGoldenLogs rewrites the gRPC fixtures in testdata/ that
